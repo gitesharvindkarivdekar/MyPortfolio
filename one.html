@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gitesh Karivdekar — Senior Frontend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════ RESET & VARS ═══════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0A1628;
+  --navy2:#0F172A;
+  --blue:#1D4ED8;
+  --blue2:#2563EB;
+  --blue3:#60A5FA;
+  --teal:#0D9488;
+  --teal2:#14B8A6;
+  --accent:#F59E0B;
+  --purple:#7C3AED;
+  --white:#ffffff;
+  --gray-50:#F8FAFC;
+  --gray-100:#F1F5F9;
+  --gray-200:#E2E8F0;
+  --gray-400:#94A3B8;
+  --gray-600:#475569;
+  --gray-900:#0F172A;
+  --font:'Outfit',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r-sm:8px;--r-md:14px;--r-lg:20px;--r-xl:28px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:0 4px 20px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.06);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.14),0 4px 16px rgba(0,0,0,.08);
+  --shadow-xl:0 24px 64px rgba(0,0,0,.18);
+  --glow:0 0 40px rgba(37,99,235,.25);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--navy);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--blue2);color:white}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--blue2);border-radius:3px}
+
+/* ═══════════════════ NAV ═══════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 48px;
+  background:rgba(10,22,40,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transition:all .3s ease;
+}
+.nav-logo{
+  font-size:20px;font-weight:800;letter-spacing:-0.5px;
+  background:linear-gradient(135deg,var(--blue3),var(--teal2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:8px}
+.nav-links a{
+  padding:8px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:500;
+  color:var(--gray-400);text-decoration:none;transition:all .2s ease;
+}
+.nav-links a:hover,.nav-links a.active{color:white;background:rgba(37,99,235,.2)}
+.nav-cta{
+  padding:9px 22px;border-radius:var(--r-sm);font-size:13px;font-weight:600;
+  background:var(--blue2);color:white;text-decoration:none;
+  transition:all .2s ease;border:1px solid var(--blue2);
+}
+.nav-cta:hover{background:transparent;color:var(--blue3)}
+
+/* ═══════════════════ HERO ═══════════════════ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:120px 48px 80px;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 40%,rgba(37,99,235,.18) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 60%,rgba(13,148,136,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 10%,rgba(124,58,237,.1) 0%,transparent 50%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at center,black 20%,transparent 80%);
+}
+.hero-content{position:relative;z-index:1;max-width:900px;width:100%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:50px;
+  background:rgba(37,99,235,.15);border:1px solid rgba(37,99,235,.3);
+  font-size:13px;font-weight:500;color:var(--blue3);margin-bottom:28px;
+  animation:fadeUp .6s ease both;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--teal2);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+
+.hero h1{
+  font-size:clamp(42px,7vw,80px);font-weight:900;line-height:1.05;
+  letter-spacing:-2px;margin-bottom:8px;
+  animation:fadeUp .7s .1s ease both;
+}
+.hero h1 .name-blue{
+  background:linear-gradient(135deg,var(--blue3) 0%,var(--teal2) 50%,var(--blue2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200% auto;animation:shimmer 4s ease infinite;
+}
+@keyframes shimmer{0%{background-position:0% center}100%{background-position:200% center}}
+
+.hero-title{
+  font-size:clamp(16px,2.5vw,22px);font-weight:500;color:var(--gray-400);
+  margin-bottom:24px;animation:fadeUp .7s .2s ease both;
+}
+.hero-title span{color:var(--blue3);font-weight:600}
+.hero-desc{
+  font-size:17px;line-height:1.75;color:rgba(255,255,255,.65);max-width:640px;
+  margin-bottom:40px;animation:fadeUp .7s .3s ease both;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .7s .4s ease both}
+.btn-primary{
+  padding:14px 32px;border-radius:var(--r-md);font-size:15px;font-weight:700;
+  background:linear-gradient(135deg,var(--blue2),var(--blue));
+  color:white;text-decoration:none;border:none;cursor:pointer;
+  box-shadow:0 4px 20px rgba(37,99,235,.4);transition:all .25s ease;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,99,235,.5)}
+.btn-outline{
+  padding:14px 32px;border-radius:var(--r-md);font-size:15px;font-weight:600;
+  background:transparent;color:white;text-decoration:none;
+  border:1.5px solid rgba(255,255,255,.2);cursor:pointer;
+  transition:all .25s ease;display:inline-flex;align-items:center;gap:10px;
+}
+.btn-outline:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.4);transform:translateY(-1px)}
+
+.hero-stats{
+  display:flex;gap:40px;margin-top:60px;padding-top:40px;
+  border-top:1px solid rgba(255,255,255,.08);
+  animation:fadeUp .7s .5s ease both;flex-wrap:wrap;
+}
+.stat-item .num{
+  font-size:36px;font-weight:800;font-family:var(--mono);
+  background:linear-gradient(135deg,var(--white),var(--blue3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-item .lbl{font-size:13px;color:var(--gray-400);margin-top:4px}
+
+.hero-visual{
+  position:absolute;right:48px;top:50%;transform:translateY(-50%);
+  width:340px;opacity:.15;
+  animation:float 6s ease-in-out infinite;
+  display:none;
+}
+@keyframes float{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 12px))}}
+@media(min-width:1100px){.hero-visual{display:block}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════ SECTION LAYOUT ═══════════════════ */
+section{padding:80px 48px;max-width:1100px;margin:0 auto}
+.section-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue3);margin-bottom:14px;
+}
+.section-tag::before{content:'';display:inline-block;width:20px;height:2px;background:var(--blue2);border-radius:1px}
+h2.section-title{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+.section-sub{font-size:16px;color:var(--gray-400);margin-bottom:48px;max-width:500px}
+
+/* ═══════════════════ ABOUT ═══════════════════ */
+#about{padding-top:40px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+.about-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r-lg);padding:32px;backdrop-filter:blur(10px);
+}
+.about-card h3{font-size:18px;font-weight:700;margin-bottom:16px;color:var(--blue3)}
+.about-card p{color:rgba(255,255,255,.7);line-height:1.8;font-size:15px}
+.highlight-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.highlight-list li{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:14px;color:rgba(255,255,255,.75);line-height:1.6;
+}
+.highlight-list li::before{
+  content:'▸';color:var(--teal2);flex-shrink:0;margin-top:1px;font-size:12px;
+}
+
+/* ═══════════════════ EXPERIENCE ═══════════════════ */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{
+  content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--blue2),var(--teal),rgba(255,255,255,.05));
+  border-radius:1px;
+}
+.timeline-item{position:relative;margin-bottom:48px}
+.timeline-dot{
+  position:absolute;left:-32px;top:6px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--blue2);border:3px solid var(--navy);
+  box-shadow:0 0 0 3px rgba(37,99,235,.3),var(--glow);
+}
+.timeline-dot.current{background:var(--teal2);box-shadow:0 0 0 3px rgba(13,148,136,.3),0 0 20px rgba(13,148,136,.2)}
+.exp-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r-lg);padding:28px 32px;
+  transition:all .3s ease;position:relative;overflow:hidden;
+}
+.exp-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(37,99,235,.06),transparent);
+  opacity:0;transition:opacity .3s ease;
+}
+.exp-card:hover{border-color:rgba(37,99,235,.3);transform:translateX(4px)}
+.exp-card:hover::before{opacity:1}
+.exp-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.exp-title{font-size:19px;font-weight:700;color:white}
+.exp-badge{
+  padding:5px 14px;border-radius:50px;font-size:11px;font-weight:700;
+  background:rgba(37,99,235,.2);color:var(--blue3);border:1px solid rgba(37,99,235,.3);
+  white-space:nowrap;
+}
+.exp-badge.current{background:rgba(13,148,136,.2);color:var(--teal2);border-color:rgba(13,148,136,.3)}
+.exp-company{font-size:14px;font-weight:600;color:var(--blue3);margin-bottom:4px}
+.exp-domain{font-size:13px;color:var(--gray-400);margin-bottom:20px}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:10px}
+.exp-bullets li{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:14px;color:rgba(255,255,255,.72);line-height:1.65;
+}
+.bullet-icon{
+  flex-shrink:0;width:20px;height:20px;border-radius:5px;
+  background:rgba(37,99,235,.15);display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:var(--blue3);margin-top:2px;
+}
+.metric-tag{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  background:rgba(245,158,11,.15);color:var(--accent);
+  font-size:11px;font-weight:700;font-family:var(--mono);margin-left:4px;
+}
+
+/* ═══════════════════ SKILLS ═══════════════════ */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.skill-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r-lg);padding:24px;transition:all .3s ease;
+}
+.skill-card:hover{border-color:rgba(37,99,235,.3);background:rgba(37,99,235,.05);transform:translateY(-2px)}
+.skill-card-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.skill-card-icon{
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.skill-card-title{font-size:15px;font-weight:700}
+.skill-item{margin-bottom:14px}
+.skill-label{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px}
+.skill-name{font-weight:500;color:rgba(255,255,255,.85)}
+.skill-pct{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--blue3)}
+.skill-bar{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.skill-fill{height:100%;border-radius:3px;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.4,0,.2,1)}
+
+/* ═══════════════════ ACHIEVEMENTS ═══════════════════ */
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.achievement-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r-lg);padding:28px;position:relative;overflow:hidden;
+  transition:all .3s ease;
+}
+.achievement-card::after{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s ease;
+  background:linear-gradient(135deg,rgba(37,99,235,.07),transparent);
+}
+.achievement-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.achievement-card:hover::after{opacity:1}
+.ach-icon{font-size:32px;margin-bottom:16px;display:block}
+.ach-metric{
+  font-size:42px;font-weight:900;font-family:var(--mono);
+  background:linear-gradient(135deg,var(--blue3),var(--teal2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;margin-bottom:8px;
+}
+.ach-title{font-size:15px;font-weight:700;color:white;margin-bottom:8px}
+.ach-desc{font-size:13px;color:var(--gray-400);line-height:1.65}
+.ach-glow{
+  position:absolute;top:-20px;right:-20px;width:100px;height:100px;
+  border-radius:50%;opacity:.08;
+}
+
+/* ═══════════════════ PROJECTS ═══════════════════ */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.project-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r-lg);overflow:hidden;transition:all .35s ease;
+}
+.project-card:hover{border-color:rgba(37,99,235,.35);transform:translateY(-4px);box-shadow:var(--shadow-xl)}
+.project-header{padding:28px 28px 0;position:relative}
+.project-icon{
+  width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:16px;
+}
+.project-title{font-size:18px;font-weight:700;margin-bottom:8px}
+.project-desc{font-size:14px;color:var(--gray-400);line-height:1.7;margin-bottom:20px}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 28px;margin-bottom:20px}
+.tag{
+  padding:4px 10px;border-radius:50px;font-size:11px;font-weight:600;
+  background:rgba(37,99,235,.12);color:var(--blue3);border:1px solid rgba(37,99,235,.2);
+}
+.project-footer{
+  padding:16px 28px;border-top:1px solid rgba(255,255,255,.05);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.project-link{
+  font-size:13px;font-weight:600;color:var(--blue3);text-decoration:none;
+  display:flex;align-items:center;gap:6px;transition:gap .2s ease;
+}
+.project-link:hover{gap:10px}
+.project-metrics{font-size:12px;color:var(--gray-400);font-family:var(--mono)}
+
+/* ═══════════════════ CONTACT ═══════════════════ */
+.contact-section{
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r-xl);padding:60px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.contact-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(37,99,235,.08),transparent 70%);
+}
+.contact-section h2{font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:12px;position:relative}
+.contact-section p{color:var(--gray-400);font-size:16px;margin-bottom:40px;position:relative}
+.contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+.contact-link{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 24px;border-radius:var(--r-md);font-size:14px;font-weight:600;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  color:white;text-decoration:none;transition:all .25s ease;
+}
+.contact-link:hover{background:rgba(37,99,235,.2);border-color:var(--blue2);transform:translateY(-2px)}
+.contact-link span{font-size:20px}
+
+/* ═══════════════════ FOOTER ═══════════════════ */
+footer{
+  border-top:1px solid rgba(255,255,255,.06);padding:32px 48px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  font-size:13px;color:var(--gray-400);
+}
+footer strong{color:var(--blue3)}
+
+/* ═══════════════════ ANIMATIONS ═══════════════════ */
+.reveal{opacity:0;transform:translateY(32px);transition:all .7s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ═══════════════════ FLOATING PARTICLES ═══════════════════ */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;background:var(--blue3);
+  animation:drift linear infinite;opacity:0;
+}
+@keyframes drift{
+  0%{opacity:0;transform:translateY(100vh) scale(0)}
+  10%{opacity:.4}
+  90%{opacity:.2}
+  100%{opacity:0;transform:translateY(-20px) scale(1)}
+}
+
+/* ═══════════════════ CURSOR GLOW ═══════════════════ */
+.cursor-glow{
+  position:fixed;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.06),transparent 70%);
+  pointer-events:none;z-index:0;transform:translate(-50%,-50%);
+  transition:left .1s ease,top .1s ease;
+}
+
+/* ═══════════════════ RESPONSIVE ═══════════════════ */
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  section{padding:60px 20px}
+  .hero{padding:100px 20px 60px}
+  .hero-stats{gap:24px}
+  .contact-section{padding:40px 24px}
+  footer{padding:24px 20px}
+}
+
+/* ═══════════════════ TYPING CURSOR ═══════════════════ */
+.typed-cursor{
+  display:inline-block;width:2px;height:1em;background:var(--blue3);
+  margin-left:2px;animation:blink .7s ease infinite;vertical-align:middle;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* Code tag style */
+.code-tag{
+  font-family:var(--mono);font-size:13px;
+  background:rgba(37,99,235,.15);color:var(--blue3);
+  padding:2px 8px;border-radius:4px;border:1px solid rgba(37,99,235,.2);
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor Glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <div class="nav-logo">GK</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Impact</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Hire Me →</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home" style="max-width:100%;padding-left:10%;padding-right:10%">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Open to New Opportunities · Senior Frontend Engineer
+    </div>
+
+    <h1>
+      <span id="greeting">Hi, I'm </span><br>
+      <span class="name-blue">Gitesh Karivdekar</span>
+    </h1>
+
+    <p class="hero-title">
+      <span id="typed-role">Senior Frontend Developer</span><span class="typed-cursor"></span>
+      &nbsp;·&nbsp; Angular Specialist &nbsp;·&nbsp; Infosys
+    </p>
+
+    <p class="hero-desc">
+      3+ years building enterprise-grade Angular applications in the financial services domain.
+      I specialize in complex migrations, performance engineering, secure routing architectures,
+      and accessible UI — delivering measurable business impact at scale.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">View My Work →</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="num" data-target="3">0</div>
+        <div class="lbl">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="num" data-target="12">0</div>
+        <div class="lbl">Angular Versions Migrated</div>
+      </div>
+      <div class="stat-item">
+        <div class="num" data-target="100">0</div>
+        <div class="lbl">+ Defects Eliminated</div>
+      </div>
+      <div class="stat-item">
+        <div class="num" data-target="40">0</div>
+        <div class="lbl">% Incident Reduction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative code block -->
+  <div class="hero-visual">
+    <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="400" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <text x="20" y="40" fill="#60A5FA" font-family="monospace" font-size="11">// Angular v7 → v19 Migration</text>
+      <text x="20" y="64" fill="#94A3B8" font-family="monospace" font-size="10">@NgModule({</text>
+      <text x="20" y="82" fill="#94A3B8" font-family="monospace" font-size="10">  imports: [RouterModule],</text>
+      <text x="20" y="100" fill="#94A3B8" font-family="monospace" font-size="10">  providers: [AuthGuard],</text>
+      <text x="20" y="118" fill="#94A3B8" font-family="monospace" font-size="10">})</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" style="padding-top:0">
+  <div class="section-tag reveal">About Me</div>
+  <h2 class="section-title reveal">Crafting Interfaces That <br>Scale &amp; Perform</h2>
+  <p class="section-sub reveal">Financial-domain Angular engineer who turns complex requirements into elegant, secure, accessible UIs.</p>
+
+  <div class="about-grid">
+    <div class="about-card reveal">
+      <h3>Who I Am</h3>
+      <p>I'm a Senior Frontend Developer at Infosys with 3+ years of hands-on experience building and scaling enterprise Angular applications in the financial services sector — specifically investment management platforms.</p>
+      <p style="margin-top:14px">My journey began with a B.E. in Mechanical Engineering (CGPA 8.58), where I built strong analytical thinking. That foundation now drives how I approach frontend architecture — systematically, precisely, and with long-term maintainability in mind.</p>
+    </div>
+
+    <div class="about-card reveal reveal-delay-1">
+      <h3>What I Bring</h3>
+      <ul class="highlight-list">
+        <li>Executed one of the most complex Angular migrations possible — v7 to v19 across 12 major versions with <span class="code-tag">zero business disruption</span></li>
+        <li>Deep expertise in <span class="code-tag">Angular routing, guards, lazy loading</span> and enterprise security patterns</li>
+        <li>Proven track record of <span class="code-tag">40% incident reduction</span> through systematic defect elimination</li>
+        <li>Champion of <span class="code-tag">WCAG 2.1 AA accessibility</span> — raised scores from 65 to 90+ across the platform</li>
+        <li>Mentor and technical lead, driving best practices across cross-functional teams</li>
+        <li>CI/CD pipeline management, Jira-based delivery workflows, stakeholder communication</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <div class="section-tag reveal">Career Timeline</div>
+  <h2 class="section-title reveal">Professional Experience</h2>
+  <p class="section-sub reveal">3+ years at Infosys — growing from engineer to senior, leading critical projects in fintech.</p>
+
+  <div class="timeline">
+
+    <!-- Job 1 -->
+    <div class="timeline-item reveal">
+      <div class="timeline-dot current"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Senior Systems Engineer</div>
+            <div class="exp-company">Infosys Limited</div>
+            <div class="exp-domain">📊 Financial Services · Investment Management Domain</div>
+          </div>
+          <span class="exp-badge current">Jun 2025 – Present</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>
+            <div class="bullet-icon">🚀</div>
+            <span>Executed end-to-end migration of an enterprise Angular application from <strong>v7 to v19</strong> — spanning 12 major versions — resolving all breaking changes and ensuring <span class="metric-tag">zero business disruption</span></span>
+          </li>
+          <li>
+            <div class="bullet-icon">🔐</div>
+            <span>Architected a secure Angular routing system with route guards, eliminating <span class="metric-tag">40% unauthorized navigation</span> attempts and significantly hardening application security</span>
+          </li>
+          <li>
+            <div class="bullet-icon">🔗</div>
+            <span>Built and integrated RESTful API layers using Angular HttpClient, enabling reliable, type-safe frontend-backend data communication across financial data flows</span>
+          </li>
+          <li>
+            <div class="bullet-icon">⚡</div>
+            <span>Engineered a structured defect prioritization workflow that accelerated issue resolution by <span class="metric-tag">35%</span>, directly improving release quality and team throughput</span>
+          </li>
+          <li>
+            <div class="bullet-icon">🛠</div>
+            <span>Monitored and resolved CI/CD pipeline errors, reducing system downtime and improving overall build reliability across deployment cycles</span>
+          </li>
+          <li>
+            <div class="bullet-icon">👥</div>
+            <span>Mentored junior developers through structured code reviews and knowledge-sharing sessions, establishing and enforcing Angular best practices across the team</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Job 2 -->
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Systems Engineer</div>
+            <div class="exp-company">Infosys Limited</div>
+            <div class="exp-domain">📊 Financial Services · Investment Management Domain</div>
+          </div>
+          <span class="exp-badge">Dec 2022 – Jun 2025</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>
+            <div class="bullet-icon">🎨</div>
+            <span>Developed responsive, dynamic Angular UI components that enhanced user experience and improved application performance across enterprise financial services platforms</span>
+          </li>
+          <li>
+            <div class="bullet-icon">🐛</div>
+            <span>Diagnosed and resolved <span class="metric-tag">100+ critical UI defects</span>, driving a <span class="metric-tag">40% reduction</span> in production incidents and significantly improving system reliability</span>
+          </li>
+          <li>
+            <div class="bullet-icon">♿</div>
+            <span>Implemented WCAG 2.1 accessibility standards across the platform, elevating accessibility scores from <span class="metric-tag">65 → 90+</span> and ensuring enterprise-wide compliance</span>
+          </li>
+          <li>
+            <div class="bullet-icon">🌐</div>
+            <span>Delivered cross-browser compatible UIs using Angular, HTML5, and CSS3, ensuring consistent experience across all modern browsers and devices</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills">
+  <div class="section-tag reveal">Technical Arsenal</div>
+  <h2 class="section-title reveal">Skills &amp; Technologies</h2>
+  <p class="section-sub reveal">Focused expertise in Angular ecosystem with strong foundations across the full frontend stack.</p>
+
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <div class="skill-card-header">
+        <div class="skill-card-icon" style="background:rgba(37,99,235,.15)">⚡</div>
+        <div class="skill-card-title">Core Frontend</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">Angular (v7–v19)</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%;background:linear-gradient(90deg,#2563EB,#60A5FA)"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">TypeScript</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%;background:linear-gradient(90deg,#2563EB,#60A5FA)"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">JavaScript (ES6+)</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%;background:linear-gradient(90deg,#2563EB,#60A5FA)"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">HTML5 / CSS3</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%;background:linear-gradient(90deg,#2563EB,#60A5FA)"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-card-header">
+        <div class="skill-card-icon" style="background:rgba(13,148,136,.15)">🎨</div>
+        <div class="skill-card-title">Angular Ecosystem</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">Angular Router & Guards</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%;background:linear-gradient(90deg,#0D9488,#14B8A6)"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">RxJS / Observables</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%;background:linear-gradient(90deg,#0D9488,#14B8A6)"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">HttpClient / REST APIs</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%;background:linear-gradient(90deg,#0D9488,#14B8A6)"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">Bootstrap / Responsive</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%;background:linear-gradient(90deg,#0D9488,#14B8A6)"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-card-header">
+        <div class="skill-card-icon" style="background:rgba(124,58,237,.15)">🔧</div>
+        <div class="skill-card-title">Dev Tools & Workflow</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">Git / Bitbucket / GitLab</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%;background:linear-gradient(90deg,#7C3AED,#A78BFA)"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">Jira / Agile Delivery</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%;background:linear-gradient(90deg,#7C3AED,#A78BFA)"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">CI/CD Pipelines</span><span class="skill-pct">78%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:78%;background:linear-gradient(90deg,#7C3AED,#A78BFA)"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">VS Code / Windsurf IDE</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%;background:linear-gradient(90deg,#7C3AED,#A78BFA)"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ ACHIEVEMENTS ═══ -->
+<section id="achievements">
+  <div class="section-tag reveal">Measurable Impact</div>
+  <h2 class="section-title reveal">Key Achievements</h2>
+  <p class="section-sub reveal">Numbers don't lie. Every metric here is real, documented, and delivered.</p>
+
+  <div class="achievements-grid">
+
+    <div class="achievement-card reveal">
+      <div class="ach-glow" style="background:var(--blue2)"></div>
+      <span class="ach-icon">🚀</span>
+      <div class="ach-metric">v7→v19</div>
+      <div class="ach-title">12-Version Angular Migration</div>
+      <div class="ach-desc">Successfully migrated a live enterprise financial application across 12 Angular major versions — one of the hardest migrations possible — with zero business disruption or downtime.</div>
+    </div>
+
+    <div class="achievement-card reveal reveal-delay-1">
+      <div class="ach-glow" style="background:var(--teal)"></div>
+      <span class="ach-icon">🐛</span>
+      <div class="ach-metric">40%</div>
+      <div class="ach-title">Production Incident Reduction</div>
+      <div class="ach-desc">Identified and resolved 100+ critical UI defects through systematic diagnosis and structured prioritization, cutting production incidents by 40% and dramatically improving SLA adherence.</div>
+    </div>
+
+    <div class="achievement-card reveal reveal-delay-2">
+      <div class="ach-glow" style="background:var(--purple)"></div>
+      <span class="ach-icon">🔐</span>
+      <div class="ach-metric">40%</div>
+      <div class="ach-title">Security Improvement</div>
+      <div class="ach-desc">Architected a comprehensive route guard system that blocked 40% of unauthorized navigation attempts — critical for a financial services platform handling sensitive investment data.</div>
+    </div>
+
+    <div class="achievement-card reveal reveal-delay-3">
+      <div class="ach-glow" style="background:var(--accent)"></div>
+      <span class="ach-icon">♿</span>
+      <div class="ach-metric">65→90+</div>
+      <div class="ach-title">Accessibility Transformation</div>
+      <div class="ach-desc">Led full WCAG 2.1 AA implementation across the platform, elevating the enterprise accessibility score from 65 to 90+ — enabling compliance across the entire user base.</div>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="ach-glow" style="background:var(--teal)"></div>
+      <span class="ach-icon">⚡</span>
+      <div class="ach-metric">35%</div>
+      <div class="ach-title">Faster Defect Resolution</div>
+      <div class="ach-desc">Designed and implemented a structured defect prioritization workflow that increased issue resolution speed by 35%, enabling faster releases and higher team predictability.</div>
+    </div>
+
+    <div class="achievement-card reveal reveal-delay-1">
+      <div class="ach-glow" style="background:var(--blue2)"></div>
+      <span class="ach-icon">👨‍🏫</span>
+      <div class="ach-metric">Team</div>
+      <div class="ach-title">Technical Mentorship</div>
+      <div class="ach-desc">Established and led structured code review processes and knowledge-sharing sessions for junior developers, raising the team's overall Angular proficiency and code quality standards.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+  <div class="section-tag reveal">Portfolio</div>
+  <h2 class="section-title reveal">Featured Projects</h2>
+  <p class="section-sub reveal">A selection of work showcasing enterprise Angular, financial UIs, and full-stack development.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(37,99,235,.15)">🏦</div>
+        <div class="project-title">Investment Management Platform</div>
+        <div class="project-desc">Enterprise-scale financial platform with complex Angular routing, secure API integrations, and accessibility-compliant UI serving thousands of investment management users.</div>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Angular v19</span><span class="tag">TypeScript</span>
+        <span class="tag">HttpClient</span><span class="tag">Route Guards</span><span class="tag">WCAG 2.1</span>
+      </div>
+      <div class="project-footer">
+        <span class="project-metrics">Infosys · Financial Domain</span>
+        <span style="font-size:12px;color:var(--gray-400)">v7 → v19 migrated</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(13,148,136,.15)">💰</div>
+        <div class="project-title">FinTrack — Finance Manager</div>
+        <div class="project-desc">Full-stack personal finance tracking app built as a portfolio project. Features JWT auth, transaction CRUD, analytics charts, budget management, and CSV export with a fintech-grade UI.</div>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Angular</span><span class="tag">Node.js</span>
+        <span class="tag">MongoDB</span><span class="tag">JWT</span><span class="tag">Chart.js</span>
+      </div>
+      <div class="project-footer">
+        <a href="#" class="project-link">View Project →</a>
+        <span class="project-metrics">Full Stack · Personal</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(124,58,237,.15)">🛡️</div>
+        <div class="project-title">Angular Security Framework</div>
+        <div class="project-desc">Route guard architecture and authentication framework built for enterprise Angular apps. Reduced unauthorized access by 40% through guard hierarchies, lazy loading, and token management.</div>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Angular</span><span class="tag">Route Guards</span>
+        <span class="tag">JWT</span><span class="tag">Lazy Loading</span>
+      </div>
+      <div class="project-footer">
+        <span class="project-metrics">Infosys · Security</span>
+        <span style="font-size:12px;color:var(--teal2)">40% attack reduction</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="contact-section reveal">
+    <h2>Let's Build Something Great</h2>
+    <p>Open to Senior Frontend / Angular Engineer roles · Hybrid or Remote · Pune & beyond</p>
+    <div class="contact-links">
+      <a href="mailto:giteshkarivdekar95@gmail.com" class="contact-link">
+        <span>📧</span> giteshkarivdekar95@gmail.com
+      </a>
+      <a href="tel:+917507716147" class="contact-link">
+        <span>📞</span> +91 7507716147
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="contact-link">
+        <span>🔗</span> LinkedIn Profile
+      </a>
+      <a href="#" class="contact-link" style="background:rgba(37,99,235,.15);border-color:var(--blue2)">
+        <span>📄</span> Download Resume
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Built with ❤️ · <strong>Gitesh Karivdekar</strong> · Senior Frontend Developer</div>
+  <div>Angular · TypeScript · Node.js · Financial Services</div>
+</footer>
+
+<!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
+<script>
+/* ─── Cursor Glow ─────────────────────────────────── */
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top  = e.clientY + 'px';
+});
+
+/* ─── Particles ───────────────────────────────────── */
+const particleContainer = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `
+    left:${Math.random()*100}%;
+    animation-duration:${8 + Math.random()*12}s;
+    animation-delay:${Math.random()*10}s;
+    width:${1 + Math.random()*2}px;
+    height:${1 + Math.random()*2}px;
+    opacity:${0.2 + Math.random()*0.4};
+  `;
+  particleContainer.appendChild(p);
+}
+
+/* ─── Typed Roles ─────────────────────────────────── */
+const roles = ['Senior Frontend Developer', 'Angular Specialist', 'UI Architect', 'Accessibility Champion', 'Fintech Engineer'];
+let roleIdx = 0, charIdx = 0, deleting = false;
+const typedEl = document.getElementById('typed-role');
+
+function typeRole() {
+  const current = roles[roleIdx];
+  if (!deleting) {
+    typedEl.textContent = current.slice(0, charIdx + 1);
+    charIdx++;
+    if (charIdx === current.length) { deleting = true; setTimeout(typeRole, 2200); return; }
+  } else {
+    typedEl.textContent = current.slice(0, charIdx - 1);
+    charIdx--;
+    if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; }
+  }
+  setTimeout(typeRole, deleting ? 50 : 80);
+}
+setTimeout(typeRole, 1000);
+
+/* ─── Counter Animation ───────────────────────────── */
+function animateCounter(el, target) {
+  let current = 0;
+  const step = target / 50;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = Math.floor(current) + (target >= 100 ? '+' : target === 3 ? '+' : '');
+  }, 30);
+}
+
+/* ─── Intersection Observer ───────────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+
+      // Animate skill bars
+      entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.transform = 'scaleX(1)';
+      });
+
+      // Animate counters
+      entry.target.querySelectorAll('[data-target]').forEach(el => {
+        animateCounter(el, parseInt(el.dataset.target));
+      });
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .hero-stats').forEach(el => observer.observe(el));
+
+// Trigger hero stats on load
+setTimeout(() => {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    animateCounter(el, parseInt(el.dataset.target));
+  });
+}, 500);
+
+/* ─── Nav Active Link ─────────────────────────────── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => navObserver.observe(s));
+
+/* ─── Nav scroll style ────────────────────────────── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 60) {
+    nav.style.background = 'rgba(10,22,40,.96)';
+    nav.style.boxShadow = '0 1px 30px rgba(0,0,0,.3)';
+  } else {
+    nav.style.background = 'rgba(10,22,40,.85)';
+    nav.style.boxShadow = 'none';
+  }
+});
+
+/* ─── Skill bars animate on load ─────────────────── */
+// Also trigger for elements already in viewport
+document.querySelectorAll('.skill-fill').forEach(bar => {
+  const rect = bar.getBoundingClientRect();
+  if (rect.top < window.innerHeight) bar.style.transform = 'scaleX(1)';
+});
+</script>
+</body>
+</html>
